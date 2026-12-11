@@ -63,6 +63,16 @@ describe('renderCandidateRows', () => {
     expect(html.match(/>New</g)).toHaveLength(1);
     expect(html.indexOf('Old Hand')).toBeGreaterThan(html.indexOf('Fresh'));
   });
+
+  it('links a title to its Goodreads page, and leaves it plain without one', () => {
+    const html = renderCandidateRows([
+      book({ title: 'Linked', link: 'https://www.goodreads.com/book/show/1-linked' }),
+      book({ title: 'Bare', link: '' }),
+    ]);
+    expect(html).toContain('<a href="https://www.goodreads.com/book/show/1-linked"');
+    expect(html.match(/<a /g)).toHaveLength(1);
+    expect(html).toContain('<strong>Bare</strong>');
+  });
 });
 
 describe('renderScheduleRows', () => {

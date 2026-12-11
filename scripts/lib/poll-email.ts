@@ -50,14 +50,20 @@ export function staleSelections(books: Book[]): string[] {
 const NEW_PILL =
   '<span style="display:inline-block;margin-left:8px;padding:1px 6px;background:#E3DACC;font-family:\'SF Mono\',Menlo,monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#6B6B68;">New</span>';
 
-/** One row per candidate: title, author, and a New pill for a first-time entry. */
+/**
+ * One row per candidate: title (linked to its Goodreads page when it has one),
+ * author, and a New pill for a first-time entry.
+ */
 export function renderCandidateRows(candidates: Book[]): string {
   return candidates
     .map((b, i) => {
       const border = i === 0 ? '' : 'border-top:1px solid rgba(20,20,19,0.08);';
       const pill = b.pollCount === 0 ? NEW_PILL : '';
+      const title = b.link
+        ? `<a href="${escapeHtml(b.link)}" style="color:#141413;text-decoration:none;border-bottom:1px dotted #6B6B68;">${escapeHtml(b.title)}</a>`
+        : escapeHtml(b.title);
       return `    <tr><td style="padding:10px 14px;${border}font-family:Georgia,serif;font-size:15px;line-height:1.45;color:#141413;">
-      <strong>${escapeHtml(b.title)}</strong>${pill}<br>
+      <strong>${title}</strong>${pill}<br>
       <span style="font-size:14px;color:#6B6B68;">${escapeHtml(cleanAuthor(b.author))}</span>
     </td></tr>`;
     })
