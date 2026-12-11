@@ -112,6 +112,10 @@ npx tsx scripts/generate-poll-email.ts \
 
 `--month` is the **selection month** confirmed in Step 1, as `YYYY-MM`. Add `--venue "<venue>"` and `--note "<sentence>"` if the answers above call for them; `--time` defaults to `5:30pm`.
 
+`--venue` fills "All meetings … at <venue>", so it changes the venue for every meeting on deck. For a single meeting somewhere else (e.g. at a member's house), keep the default and announce the exception in `--note`. In `--note`, a blank line starts a new paragraph and a single newline is a line break; set an address on its own lines (`$'…\n\n12 Elm St\nNebo, NC 28761\n\n…'`).
+
+**This repo is public.** Never commit a member's home address or phone number. Commit a version of the email without them, generate the sendable copy with `--out-dir` pointing outside the repo, and send from that copy.
+
 This writes `email-<YYYY>-<MM>-poll.html`. Everything in it is derived from `books.json` — the candidate table, the New pills, and the on-deck schedule (next three `Selected` meetings with dates). Design changes belong in `templates/email-poll.html`, never in the generated output.
 
 Check the result:
