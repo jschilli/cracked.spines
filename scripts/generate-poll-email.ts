@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { format } from 'date-fns';
 import { readBooksJson } from './lib/book-io.js';
 import { escapeHtml, fillTokens } from './lib/render.js';
-import { renderCandidateRows, renderScheduleRows, staleSelections, upcomingMeetings } from './lib/poll-email.js';
+import { renderCandidateRows, renderNote, renderScheduleRows, staleSelections, upcomingMeetings } from './lib/poll-email.js';
 import { failure, outputResult, success } from './lib/result.js';
 
 interface Args {
@@ -63,10 +63,6 @@ async function main() {
 
     const selectionMonth = format(new Date(args.month + '-01T00:00:00'), 'MMMM yyyy');
 
-    const note = args.note
-      ? `<tr><td style="padding:0 28px 24px;font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#141413;">\n${escapeHtml(args.note)}\n</td></tr>\n`
-      : '';
-
     const template = await readFile(join(args.templates, 'email-poll.html'), 'utf8');
     const email = fillTokens(template, {
       SELECTION_MONTH: selectionMonth,
@@ -77,7 +73,7 @@ async function main() {
       VENUE: escapeHtml(args.venue),
       CANDIDATE_ROWS: renderCandidateRows(candidates),
       SCHEDULE_ROWS: renderScheduleRows(meetings),
-      NOTE: note,
+      NOTE: renderNote(args.note),
     });
 
     const emailPath = join(args.outDir, `email-${args.month}-poll.html`);

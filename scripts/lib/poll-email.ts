@@ -64,6 +64,22 @@ export function renderCandidateRows(candidates: Book[]): string {
     .join('\n');
 }
 
+/**
+ * The optional closing note. A blank line starts a new paragraph and a single
+ * newline is a line break, so an address can sit on its own lines.
+ */
+export function renderNote(note: string): string {
+  return note
+    .split(/\n\s*\n/)
+    .map(p => p.trim())
+    .filter(Boolean)
+    .map(p => {
+      const lines = p.split('\n').map(line => escapeHtml(line.trim()));
+      return `<tr><td style="padding:0 28px 20px;font-family:Georgia,serif;font-size:16px;line-height:1.6;color:#141413;">\n${lines.join('<br>\n')}\n</td></tr>\n`;
+    })
+    .join('');
+}
+
 /** One row per scheduled meeting. The soonest is emphasised — it is the next one. */
 export function renderScheduleRows(meetings: ScheduledMeeting[]): string {
   return meetings

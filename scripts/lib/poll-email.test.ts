@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { renderCandidateRows, renderScheduleRows, staleSelections, upcomingMeetings } from './poll-email.js';
+import { renderCandidateRows, renderNote, renderScheduleRows, staleSelections, upcomingMeetings } from './poll-email.js';
 import type { Book } from './types.js';
 
 const book = (over: Partial<Book>): Book =>
@@ -73,5 +73,18 @@ describe('renderScheduleRows', () => {
     ]));
     expect(html.match(/font-weight:600;/g)).toHaveLength(1);
     expect(html).toContain('Thursday, November 19');
+  });
+});
+
+describe('renderNote', () => {
+  it('renders nothing for an empty note', () => {
+    expect(renderNote('')).toBe('');
+  });
+
+  it('splits paragraphs on blank lines and breaks lines on single newlines', () => {
+    const html = renderNote('At my house.\n\n12 Elm St\nNebo, NC 28761\n\nRSVP & bring snacks.');
+    expect(html.match(/<tr>/g)).toHaveLength(3);
+    expect(html).toContain('12 Elm St<br>\nNebo, NC 28761');
+    expect(html).toContain('RSVP &amp; bring snacks.');
   });
 });
