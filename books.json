@@ -1381,15 +1381,30 @@
     "id": "1795207632158",
     "title": "The Killer Angels (The Civil War Trilogy, #2)",
     "author": "Michael Shaara",
+    "isbn": "9780345348104",
     "status": "Candidate",
     "selectedForDate": null,
     "createdAt": "2026-11-20T20:47:12.157Z",
     "updatedAt": "2026-11-20T20:47:12.157Z",
     "coverImage": "images/9780345348104.jpg",
-    "link": "https://www.goodreads.com/book/show/682804",
-    "pollCount": 0,
-    "isbn": "9780345348104",
     "pages": 345,
-    "goodreadsId": "682804"
+    "goodreadsId": "682804",
+    "link": "https://www.goodreads.com/book/show/682804",
+    "pollCount": 0
+  },
+  {
+    "id": "1797540137118",
+    "title": "Redwood: The Untold Story of the Cold War's Most Extraordinary Spy",
+    "author": "Ben Macintyre",
+    "status": "Candidate",
+    "selectedForDate": null,
+    "createdAt": "2026-12-17T20:42:17.118Z",
+    "updatedAt": "2026-12-17T20:42:17.118Z",
+    "coverImage": "images/9780593728123.jpg",
+    "link": "https://www.goodreads.com/book/show/245319186-redwood",
+    "pollCount": 0,
+    "isbn": "9780593728123",
+    "pages": 416,
+    "goodreadsId": "245319186"
   }
 ]
