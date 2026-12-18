@@ -75,8 +75,13 @@ export function footnote(poll: Poll): string {
   return `Borda points = (${n + 1} − rank).  Total ${poll.totalPoints} = ${poll.ballots.length} × ${poll.maxPointsPerBallot} ✓`;
 }
 
+/** The poll winner: the first standing after tiebreaks, not every book sharing rank 1. */
+function isWinner(s: Standing, ctx: RenderContext): boolean {
+  return s === ctx.poll.standings[0];
+}
+
 function pillKind(s: Standing, ctx: RenderContext): 'winner' | 'tied' | 'relegated' | 'new' | null {
-  if (s.rank === 1) return 'winner';
+  if (isWinner(s, ctx)) return 'winner';
   if (ctx.relegated.includes(s.title)) return 'relegated';
   if (s.tiedWith.length > 0) return 'tied';
   if (ctx.debuts.includes(s.title)) return 'new';
@@ -116,18 +121,19 @@ export function renderEmailRows(ctx: RenderContext): string {
     const kind = pillKind(s, ctx);
     const border = last ? '' : 'border-bottom:1px solid rgba(20,20,19,0.06);';
 
+    const won = isWinner(s, ctx);
     const rowBg =
-      s.rank === 1
+      won
         ? ` style="background:rgba(120,140,93,0.10);"`
         : ctx.relegated.includes(s.title)
           ? ` style="background:rgba(176,74,63,0.05);"`
           : '';
 
-    const rankColor = s.rank === 1 ? TOKENS.olive : s.tiedWith.length ? TOKENS.clay : TOKENS.slate3;
-    const rankWeight = s.rank === 1 ? 'font-weight:700;' : '';
-    const scoreColor = s.rank === 1 ? TOKENS.olive : TOKENS.slate2;
-    const scoreWeight = s.rank === 1 ? 'font-weight:700;' : '';
-    const title = s.rank === 1 ? `<strong>${escapeHtml(s.title)}</strong>` : escapeHtml(s.title);
+    const rankColor = won ? TOKENS.olive : s.tiedWith.length ? TOKENS.clay : TOKENS.slate3;
+    const rankWeight = won ? 'font-weight:700;' : '';
+    const scoreColor = won ? TOKENS.olive : TOKENS.slate2;
+    const scoreWeight = won ? 'font-weight:700;' : '';
+    const title = won ? `<strong>${escapeHtml(s.title)}</strong>` : escapeHtml(s.title);
 
     const pill = kind
       ? ` <span style="display:inline-block;${PILL_STYLE[kind]}font-family:'SF Mono',monospace;font-size:9px;letter-spacing:0.1em;text-transform:uppercase;padding:2px 7px;margin-left:6px;border-radius:2px;">${PILL_LABEL[kind]}</span>`
@@ -151,7 +157,7 @@ export function renderDocRows(ctx: RenderContext): string {
     .map(s => {
       const kind = pillKind(s, ctx);
       const cls =
-        s.rank === 1 ? ' class="winner"' : ctx.relegated.includes(s.title) ? ' class="relegate"' : s.tiedWith.length ? ' class="tied"' : '';
+        isWinner(s, ctx) ? ' class="winner"' : ctx.relegated.includes(s.title) ? ' class="relegate"' : s.tiedWith.length ? ' class="tied"' : '';
       const pill = kind ? ` <span class="pill ${kind}">${PILL_LABEL[kind]}</span>` : '';
       return `      <tr${cls}>
         <td class="rank">${s.rank}</td>
