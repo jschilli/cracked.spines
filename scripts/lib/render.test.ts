@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { analyzeTie, type Ballot, type Poll } from './borda.js';
-import { methodology, renderDocTie, renderEmailTie, type RenderContext } from './render.js';
+import { methodology, renderDocRows, renderDocTie, renderEmailRows, renderEmailTie, type RenderContext } from './render.js';
 
 const black = 'The Black Count — Tom Reiss';
 const easy = 'Easy Money — Ben McKenzie';
@@ -62,5 +62,23 @@ describe('tie rendering', () => {
     expect(renderEmailTie(none)).toBe('');
     expect(renderDocTie(none)).toBe('');
     expect(methodology(none)).toContain('No tie occurred');
+  });
+});
+
+describe('leaderboard rows with a tie at the top', () => {
+  const standing = (title: string, rank: number, tiedWith: string[]) => ({
+    title, author: '', points: 47, firstPlaceVotes: 0, meanRank: 1.5, rank, tiedWith,
+  });
+  const topTie: RenderContext = {
+    ...ctx,
+    poll: { ...poll, standings: [standing(black, 1, [easy]), standing(easy, 1, [black])] },
+  };
+
+  it('marks only the tiebreak winner as Winner; the tied runner-up gets Tied', () => {
+    for (const html of [renderEmailRows(topTie), renderDocRows(topTie)]) {
+      expect(html.match(/Winner</g)).toHaveLength(1);
+      expect(html.match(/Tied</g)).toHaveLength(1);
+      expect(html.indexOf('Winner<')).toBeLessThan(html.indexOf(easy));
+    }
   });
 });
